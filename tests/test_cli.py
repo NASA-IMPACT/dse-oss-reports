@@ -25,7 +25,7 @@ def make_settings(**overrides) -> TeamSettings:
     defaults = {
         "team_name": "ODD",
         "team_display_name": "VEDA/EODC ODD",
-        "github_org": "NASA-IMPACT",
+        "github_org": "team-odsi",
         "github_repo": "veda-odd",
         "site_url": "example.github.io/team",
         "objectives_page_url": "https://example.com/team/objectives",
@@ -297,7 +297,7 @@ def test_run_generate_config_constructs_generator_and_writes_to_path(monkeypatch
     assert returned == out_path
     assert out_path.is_file()
     # Constructor got token + the team's repo full-name + mapping
-    assert captured["init"] == ("t", "NASA-IMPACT/veda-odd", {"cng": "cloudnativegeo"})
+    assert captured["init"] == ("t", "team-odsi/veda-odd", {"cng": "cloudnativegeo"})
     assert captured["write"] == out_path
 
 

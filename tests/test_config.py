@@ -17,10 +17,10 @@ def test_load_config_parses_team_table_into_team_settings():
     assert isinstance(config.team, TeamSettings)
     assert config.team.team_name == "ODD"
     assert config.team.team_display_name == "VEDA/EODC ODD"
-    assert config.team.github_org == "NASA-IMPACT"
+    assert config.team.github_org == "team-odsi"
     assert config.team.github_repo == "veda-odd"
-    assert config.team.site_url == "nasa-impact.github.io/veda-odd"
-    assert config.team.objectives_page_url == "https://nasa-impact.github.io/veda-odd/objectives"
+    assert config.team.site_url == "team-odsi.github.io/veda-odd"
+    assert config.team.objectives_page_url == "https://team-odsi.github.io/veda-odd/objectives"
     assert config.team.token_env_var == "GH_ODD_PAT"
 
 

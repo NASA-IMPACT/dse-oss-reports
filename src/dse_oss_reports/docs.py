@@ -201,7 +201,7 @@ def _render_footer(repo_url: str) -> list[str]:
         "To regenerate this page:",
         "",
         "```bash",
-        'uvx --from "dse-oss-reports @ git+https://github.com/NASA-IMPACT/dse-oss-reports.git" \\',
+        'uvx --from "dse-oss-reports @ git+https://github.com/team-odsi/dse-oss-reports.git" \\',
         "  dse-oss-reports --config team.toml generate-docs",
         "```",
         "",

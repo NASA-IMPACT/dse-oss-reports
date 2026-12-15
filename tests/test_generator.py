@@ -113,7 +113,7 @@ def test_fetch_groups_one_issue_under_its_pi(monkeypatch):
     ]
     patch_github(monkeypatch, fake)
 
-    gen = ObjectivesGenerator(token="fake", github_repo="NASA-IMPACT/test-team")
+    gen = ObjectivesGenerator(token="fake", github_repo="team-odsi/test-team")
     result = gen.fetch()
 
     assert result == {
@@ -146,7 +146,7 @@ def test_fetch_expands_long_org_name_mapping(monkeypatch):
 
     gen = ObjectivesGenerator(
         token="fake",
-        github_repo="NASA-IMPACT/test-team",
+        github_repo="team-odsi/test-team",
         long_org_name_mapping={"cng": "cloudnativegeo"},
     )
     result = gen.fetch()
@@ -166,7 +166,7 @@ def test_fetch_skips_issues_without_a_pi_label(monkeypatch):
     ]
     patch_github(monkeypatch, fake)
 
-    gen = ObjectivesGenerator(token="fake", github_repo="NASA-IMPACT/test-team")
+    gen = ObjectivesGenerator(token="fake", github_repo="team-odsi/test-team")
     assert gen.fetch() == {}
 
 
@@ -183,7 +183,7 @@ def test_fetch_falls_back_to_login_when_assignee_name_is_none(monkeypatch):
     ]
     patch_github(monkeypatch, fake)
 
-    gen = ObjectivesGenerator(token="fake", github_repo="NASA-IMPACT/test-team")
+    gen = ObjectivesGenerator(token="fake", github_repo="team-odsi/test-team")
     result = gen.fetch()
     assert result["pi-26.2"][0]["contributors"] == [("ghost", "ghost")]
 
@@ -214,7 +214,7 @@ def test_fetch_groups_multiple_issues_under_their_respective_pis(monkeypatch):
     ]
     patch_github(monkeypatch, fake)
 
-    gen = ObjectivesGenerator(token="fake", github_repo="NASA-IMPACT/test-team")
+    gen = ObjectivesGenerator(token="fake", github_repo="team-odsi/test-team")
     result = gen.fetch()
     assert set(result.keys()) == {"pi-26.1", "pi-26.2"}
     assert len(result["pi-26.1"]) == 1
@@ -240,7 +240,7 @@ def test_fetch_captures_state_reason_for_not_planned_issues(monkeypatch):
     ]
     patch_github(monkeypatch, fake)
 
-    gen = ObjectivesGenerator(token="fake", github_repo="NASA-IMPACT/test-team")
+    gen = ObjectivesGenerator(token="fake", github_repo="team-odsi/test-team")
     result = gen.fetch()
 
     assert result["pi-26.2"][0]["state_reason"] == "not_planned"
@@ -276,7 +276,7 @@ def test_write_data_module_writes_json_when_extension_is_json(monkeypatch, tmp_p
     ]
     patch_github(monkeypatch, fake)
 
-    gen = ObjectivesGenerator(token="fake", github_repo="NASA-IMPACT/test-team")
+    gen = ObjectivesGenerator(token="fake", github_repo="team-odsi/test-team")
     out_path = tmp_path / "_objectives_data.json"
     returned = gen.write_data_module(out_path)
 
@@ -300,7 +300,7 @@ def test_write_data_module_rejects_unsupported_extension(monkeypatch, tmp_path):
     fake = []
     patch_github(monkeypatch, fake)
 
-    gen = ObjectivesGenerator(token="fake", github_repo="NASA-IMPACT/test-team")
+    gen = ObjectivesGenerator(token="fake", github_repo="team-odsi/test-team")
     with pytest.raises(ValueError, match=r"\.json or \.py"):
         gen.write_data_module(tmp_path / "data.yaml")
 
@@ -317,7 +317,7 @@ def test_write_data_module_writes_round_trippable_source(monkeypatch, tmp_path):
     ]
     patch_github(monkeypatch, fake)
 
-    gen = ObjectivesGenerator(token="fake", github_repo="NASA-IMPACT/test-team")
+    gen = ObjectivesGenerator(token="fake", github_repo="team-odsi/test-team")
     out_path = tmp_path / "_objectives_data.py"
     returned = gen.write_data_module(out_path)
 

@@ -52,7 +52,7 @@ jobs:
           REF: ${{ inputs.dse-oss-reports-ref }}
           CONFIG_PATH: ${{ inputs.config-path }}
         run: |
-          uvx --from "dse-oss-reports @ git+https://github.com/NASA-IMPACT/dse-oss-reports.git@${REF}" \
+          uvx --from "dse-oss-reports @ git+https://github.com/team-odsi/dse-oss-reports.git@${REF}" \
             dse-oss-reports --config "${CONFIG_PATH}" -v run-all
 
       - name: Create Pull Request
