@@ -22,10 +22,10 @@ Pre-release. API may change before `v0.1.0`. The reusable workflow's contract (i
 [team]
 name = "ODD"                                                  # short, for chart titles
 display_name = "VEDA/EODC ODD"                                # full, for chart caveats
-github_org = "NASA-IMPACT"                                    # org that owns the planning repo
+github_org = "team-odsi"                                    # org that owns the planning repo
 github_repo = "veda-odd"                                      # repo where pi-X.Y-objective issues live
-site_url = "nasa-impact.github.io/veda-odd"                   # GitHub Pages URL (no scheme)
-objectives_page_url = "https://nasa-impact.github.io/veda-odd/objectives"
+site_url = "team-odsi.github.io/veda-odd"                   # GitHub Pages URL (no scheme)
+objectives_page_url = "https://team-odsi.github.io/veda-odd/objectives"
 token_env_var = "GH_ODD_PAT"                                  # legacy fallback for local scripts
 
 [long_org_name_mapping]   # optional — aliases for `repo:` labels whose org exceeds GH's label length
@@ -59,7 +59,7 @@ on:
 
 jobs:
   reports:
-    uses: NASA-IMPACT/dse-oss-reports/.github/workflows/reports.yml@v0.2.0
+    uses: team-odsi/dse-oss-reports/.github/workflows/reports.yml@v0.2.0
     permissions:
       contents: write
       pull-requests: write
@@ -172,7 +172,7 @@ The library handles the rest org-wide: when a new PI starts being tracked, open 
 The reusable workflow runs `uvx --from "dse-oss-reports @ git+...@<ref>" dse-oss-reports --config team.toml run-all`. You can run the same locally:
 
 ```bash
-uvx --from "dse-oss-reports @ git+https://github.com/NASA-IMPACT/dse-oss-reports.git@v0.2.0" \
+uvx --from "dse-oss-reports @ git+https://github.com/team-odsi/dse-oss-reports.git@v0.2.0" \
   dse-oss-reports --config team.toml run-all
 ```
 
@@ -217,7 +217,7 @@ Install from a consuming repo's `pyproject.toml`:
 ```toml
 [project]
 dependencies = [
-    "dse-oss-reports @ git+https://github.com/NASA-IMPACT/dse-oss-reports.git@v0.2.0",
+    "dse-oss-reports @ git+https://github.com/team-odsi/dse-oss-reports.git@v0.2.0",
 ]
 ```
 

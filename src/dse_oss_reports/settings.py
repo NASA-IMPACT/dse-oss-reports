@@ -19,7 +19,7 @@ class TeamSettings:
     """Full name used in caveats text (e.g. ``"VEDA/EODC ODD"``)."""
 
     github_org: str
-    """GitHub organization that hosts the team's planning repo (e.g. ``"NASA-IMPACT"``)."""
+    """GitHub organization that hosts the team's planning repo (e.g. ``"team-odsi"``)."""
 
     github_repo: str
     """Repo where this team's `pi-X.Y-objective` issues live (e.g. ``"veda-odd"``)."""

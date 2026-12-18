@@ -8,7 +8,7 @@ def make_settings(**overrides) -> TeamSettings:
     defaults = {
         "team_name": "ODD",
         "team_display_name": "VEDA/EODC ODD",
-        "github_org": "NASA-IMPACT",
+        "github_org": "team-odsi",
         "github_repo": "veda-odd",
         "site_url": "example.github.io/team",
         "objectives_page_url": "https://example.com/team/objectives",
@@ -63,7 +63,7 @@ def test_current_pi_section_renders_objective_table_rows(sample_objectives):
     # Table header
     assert "| # | Objective | Contributors | Repos |" in md
     # Issue link should point at the team's repo
-    assert "[#103](https://github.com/NASA-IMPACT/veda-odd/issues/103)" in md
+    assert "[#103](https://github.com/team-odsi/veda-odd/issues/103)" in md
     # Repos column: bare repo names joined
     assert "gizmo, doohickey" in md or "gizmo" in md  # accept either ordering
 
@@ -120,7 +120,7 @@ def test_configuration_footer_links_to_objectives_data_module(sample_objectives)
     md = render_objectives_md(sample_objectives, make_settings())
     # Footer should reference where objectives data lives so readers can edit it.
     assert "_objectives_data.json" in md
-    assert "https://github.com/NASA-IMPACT/veda-odd" in md
+    assert "https://github.com/team-odsi/veda-odd" in md
 
 
 def test_empty_objectives_renders_just_the_header_without_crashing():

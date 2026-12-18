@@ -17,7 +17,7 @@ def make_settings(**overrides) -> TeamSettings:
     defaults = {
         "team_name": "ODD",
         "team_display_name": "VEDA/EODC ODD",
-        "github_org": "NASA-IMPACT",
+        "github_org": "team-odsi",
         "github_repo": "veda-odd",
         "site_url": "example.github.io/team",
         "objectives_page_url": "https://example.com/team/objectives",
